@@ -1,0 +1,76 @@
+-- Q1. List all students
+SELECT * FROM students;
+ 
+-- Q2. List all departments
+SELECT dept_id, dept_name, hod_name, building FROM departments;
+ 
+-- Q3. Get all female students
+SELECT student_id, roll_no, name, dept_id, gpa
+FROM students
+WHERE gender = 'Female';
+ 
+-- Q4. Students with GPA above 9.0
+SELECT name, roll_no, gpa
+FROM students
+WHERE gpa > 9.0
+ORDER BY gpa DESC;
+ 
+-- Q5. All courses with 4 credits
+SELECT course_id, course_name, dept_code, credits
+FROM courses
+WHERE credits = 4;
+ 
+-- Q6. Students admitted in 2022
+SELECT roll_no, name, dept_id, admission_year
+FROM students
+WHERE admission_year = 2022;
+ 
+-- Q7. Professors with salary above 80,000
+SELECT name, designation, salary
+FROM professors
+WHERE salary > 80000
+ORDER BY salary DESC;
+ 
+-- Q8. Students living in Tagore Hall
+SELECT name, roll_no, dept_id
+FROM students
+WHERE hostel = 'Tagore Hall';
+ 
+-- Q9. All pending fee records
+SELECT fee_id, student_id, semester, year, amount
+FROM fees
+WHERE LOWER(status) = 'pending';
+ 
+ select * from library;
+ 
+-- Q10. Books not yet returned from library
+SELECT borrow_id, student_id, book_title, issue_date, due_date
+FROM library
+WHERE return_date IS NULL OR TRIM(return_date) = '';
+
+-- Q11. Students in semester 6
+SELECT roll_no, name, gpa
+FROM students
+WHERE semester = 6
+ORDER BY name;
+ 
+-- Q12. Courses taught under Computer Science dept
+SELECT course_id, course_name, credits, fee
+FROM courses
+WHERE dept_code = 'CS';
+ 
+-- Q13. Exam results where student was absent
+SELECT result_id, exam_id, student_id
+FROM exam_results
+WHERE is_absent = 1;
+ 
+-- Q14. Enrollments with grade 'O' (Outstanding)
+SELECT enrollment_id, student_id, course_id, year
+FROM enrollments
+WHERE grade = 'O';
+ 
+-- Q15. Club presidents list
+SELECT student_id, club_name, joined_date
+FROM club_memberships
+WHERE role = 'President';
+ 

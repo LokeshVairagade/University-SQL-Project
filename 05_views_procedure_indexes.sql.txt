@@ -1,0 +1,68 @@
+-- Q50. Stored Procedure — Get student complete profile
+DELIMITER $$
+CREATE PROCEDURE GetStudentProfile(IN p_roll_no VARCHAR(20))
+BEGIN
+    -- Basic Info
+    SELECT s.roll_no, s.name, s.email, s.gender, s.dob,
+           s.semester, s.gpa, s.hostel, d.dept_name
+    FROM students s
+    JOIN departments d ON s.dept_id = d.dept_id
+    WHERE s.roll_no = p_roll_no;
+ 
+    -- Enrollments
+    SELECT c.course_name, e.semester, e.year, e.grade, e.attendance_pct, e.status
+    FROM enrollments e
+    JOIN courses c ON e.course_id = c.course_id
+    JOIN students s ON e.student_id = s.student_id
+    WHERE s.roll_no = p_roll_no;
+ 
+    -- Fee Status
+    SELECT semester, year, amount, payment_mode, status
+    FROM fees f
+    JOIN students s ON f.student_id = s.student_id
+    WHERE s.roll_no = p_roll_no;
+ 
+    -- Library
+    SELECT book_title, issue_date, due_date, return_date, fine
+    FROM library l
+    JOIN students s ON l.student_id = s.student_id
+    WHERE s.roll_no = p_roll_no;
+END$$
+DELIMITER ;
+ 
+-- Usage: CALL GetStudentProfile('U20190001');
+ 
+ 
+-- Q51. View — Active students with their department
+CREATE VIEW vw_active_students AS
+SELECT s.student_id, s.roll_no, s.name, s.email,
+       s.semester, s.gpa, d.dept_name, s.hostel
+FROM students s
+JOIN departments d ON s.dept_id = d.dept_id;
+ 
+-- Usage: SELECT * FROM vw_active_students WHERE dept_name = 'Computer Science';
+ 
+ 
+-- Q52. View — Fee defaulters
+CREATE VIEW vw_fee_defaulters AS
+SELECT s.roll_no, s.name, d.dept_name, f.semester, f.year, f.amount
+FROM fees f
+JOIN students    s ON f.student_id = s.student_id
+JOIN departments d ON s.dept_id    = d.dept_id
+WHERE f.status = 'Pending';
+
+select * from vw_fee_defaulters;
+
+-- ============================================================
+-- USEFUL INDEXES (Performance)
+-- ============================================================
+ 
+CREATE INDEX idx_students_dept    ON students(dept_id);
+CREATE INDEX idx_students_gpa     ON students(gpa);
+CREATE INDEX idx_enrollments_sid  ON enrollments(student_id);
+CREATE INDEX idx_enrollments_cid  ON enrollments(course_id);
+CREATE INDEX idx_fees_status      ON fees(status);
+CREATE INDEX idx_library_student  ON library(student_id);
+CREATE INDEX idx_exam_results_eid ON exam_results(exam_id);
+ 
+ SHOW INDEX FROM students;
